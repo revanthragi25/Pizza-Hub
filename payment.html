@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PizzaHub - Payment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+   <link rel="stylesheet" href="payment.css"/>
+
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="index.html" class="logo">Pizza<span>Hub</span></a>
+    <button class="back-btn" onclick="window.location.href='index.html'">
+      ← Back to Menu
+    </button>
+  </div>
+
+
+  <div class="success-overlay" id="success-overlay">
+    <div class="success-popup">
+      <div class="success-icon">
+        <i class="bx bx-check"></i>
+      </div>
+      <h2>Order Placed! 🎉</h2>
+      <p>
+        Thank you for ordering from PizzaHub!<br>
+        Your hot pizza will arrive in <strong>30 minutes</strong>.
+      </p>
+      <a href="index.html">Back to Home</a>
+    </div>
+  </div>
+
+
+  <div class="empty-cart" id="empty-section">
+    <i class="bx bx-cart"></i>
+    <h2>Your cart is empty!</h2>
+    <p>Please add some pizzas before checking out.</p>
+    <a href="index.html">Browse Menu</a>
+  </div>
+
+ 
+  <div class="page" id="main-page">
+    <div>
+      <div class="box">
+        <h2><i class="bx bx-map-pin"></i> Delivery Details</h2>
+
+        <div class="two-col">
+          <div class="field">
+            <label>First Name</label>
+            <input type="text" id="fname" placeholder="Rahul"/>
+          </div>
+          <div class="field">
+            <label>Last Name</label>
+            <input type="text" id="lname" placeholder="Mehta"/>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" placeholder="+91 98765 43210"/>
+        </div>
+
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="email" placeholder="you@email.com"/>
+        </div>
+
+        <div class="field">
+          <label>Delivery Address</label>
+          <input type="text" id="address" placeholder="House No, Street, Area"/>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>City</label>
+            <input type="text" id="city" placeholder="Hyderabad"/>
+          </div>
+          <div class="field">
+            <label>Pincode</label>
+            <input type="text" id="pincode" placeholder="500034" maxlength="6"/>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="box">
+        <h2><i class="bx bx-credit-card"></i> Payment Method</h2>
+
+        <div class="method-row">
+          <button class="method-btn" onclick="switchMethod(this, 'upi')">
+            <i class="bx bx-qr"></i> UPI
+          </button>
+          <button class="method-btn" onclick="switchMethod(this, 'cod')">
+            <i class="bx bx-money"></i> Cash on Delivery
+          </button>
+        </div>
+
+
+        <div class="panel" id="panel-upi">
+          <div class="field">
+            <label>UPI ID</label>
+            <input type="text" id="upiid" placeholder="yourname@upi"/>
+          </div>
+          <p style="font-size:0.78rem; color:#999; margin-top:-6px;">
+            Supports: Google Pay, PhonePe, Paytm, BHIM
+          </p>
+        </div>
+
+        <div class="panel" id="panel-cod">
+          <div class="cod-box">
+            <i class="bx bx-info-circle"></i>
+            <p>
+              Pay with <strong>cash</strong> when our delivery partner arrives.
+              Please keep exact change ready.
+              A small COD fee of <strong>₹20</strong> will be added.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="summary-box">
+      <h2><i class="bx bx-receipt"></i> Order Summary</h2>
+
+      <div id="order-items"></div>
+
+      <div class="price-row">
+        <span>Subtotal</span>
+        <span id="show-subtotal">₹0</span>
+      </div>
+      <div class="price-row">
+        <span>Delivery Fee</span>
+        <span>₹49</span>
+      </div>
+      <div class="price-row">
+        <span>Tax (5%)</span>
+        <span id="show-tax">₹0</span>
+      </div>
+      <div class="price-row total">
+        <span>Total</span>
+        <span id="show-total">₹0</span>
+      </div>
+
+      <button class="place-order-btn" onclick="placeOrder()">
+        <i class="bx bx-lock-alt"></i> Place Order
+      </button>
+
+      <div class="secure-text">
+        <i class="bx bx-shield-quarter"></i> 100% Secure Payment
+      </div>
+    </div>
+
+  </div>
+
+  <div id="pay-toast"></div>
+
+  <script>
+
+    var cartData = {};
+    var subtotal = 0;
+    var DELIVERY = 49;
+
+
+    // LOAD CART
+
+    function loadCart() {
+      var saved = sessionStorage.getItem("pizzahub_cart");
+
+      if (!saved || Object.keys(JSON.parse(saved)).length === 0) {
+        document.getElementById("main-page").style.display = "none";
+        document.getElementById("empty-section").style.display = "block";
+        return;
+      }
+
+      cartData = JSON.parse(saved);
+      showOrderItems();
+    }
+
+   
+    // SHOW ORDER ITEMS 
+
+    function showOrderItems() {
+      var container = document.getElementById("order-items");
+      var keys = Object.keys(cartData);
+      var html = "";
+      subtotal = 0;
+
+      for (var i = 0; i < keys.length; i++) {
+        var name = keys[i];
+        var item = cartData[name];
+        var unitPrice = parseInt(item.price.replace(/[^0-9]/g, ""));
+        var itemTotal = unitPrice * item.qty;
+        subtotal = subtotal + itemTotal;
+
+        html += '<div class="order-item">';
+        html += '<img src="' + item.img + '" alt="' + name + '" onerror="this.style.display=\'none\'"/>';
+        html += '<div class="item-name">' + name + '<div class="item-qty">Qty: ' + item.qty + '</div></div>';
+        html += '<div class="item-price">₹' + itemTotal + '</div>';
+        html += '</div>';
+      }
+
+      container.innerHTML = html;
+      updateTotal();
+    }
+    // CALCULATE AND SHOW TOTALS
+
+    function updateTotal() {
+      var tax = Math.round(subtotal * 0.05);
+      var total = subtotal + DELIVERY + tax;
+
+      document.getElementById("show-subtotal").textContent = "₹" + subtotal;
+      document.getElementById("show-tax").textContent = "₹" + tax;
+      document.getElementById("show-total").textContent = "₹" + total;
+    }
+    // SWITCH PAYMENT METHOD
+
+    function switchMethod(btn, panelId) {
+      // Remove active from all buttons
+      var allBtns = document.querySelectorAll(".method-btn");
+      for (var i = 0; i < allBtns.length; i++) {
+        allBtns[i].classList.remove("active");
+      }
+      btn.classList.add("active");
+
+      var allPanels = document.querySelectorAll(".panel");
+      for (var i = 0; i < allPanels.length; i++) {
+        allPanels[i].classList.remove("show");
+      }
+      document.getElementById("panel-" + panelId).classList.add("show");
+    }
+
+    // VALIDATE FORM
+
+    function validateForm() {
+      var fname   = document.getElementById("fname").value.trim();
+      var phone   = document.getElementById("phone").value.trim();
+      var address = document.getElementById("address").value.trim();
+      var city    = document.getElementById("city").value.trim();
+      var pincode = document.getElementById("pincode").value.trim();
+
+      if (!fname || !phone || !address || !city || !pincode) {
+        showToast("⚠️ Please fill all delivery details.");
+        return false;
+      }
+      if (pincode.length < 6) {
+        showToast("⚠️ Enter a valid 6-digit pincode.");
+        return false;
+      }
+
+      var activeBtn = document.querySelector(".method-btn.active");
+      if (!activeBtn) {
+        showToast("⚠️ Please select a payment method.");
+        return false;
+      }
+
+      if (activeBtn.textContent.trim().includes("UPI")) {
+        var upi = document.getElementById("upiid").value.trim();
+        if (!upi || upi.indexOf("@") === -1) {
+          showToast("⚠️ Enter a valid UPI ID like name@upi");
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    // PLACE ORDER
+
+    function placeOrder() {
+      if (!validateForm()) return;
+      
+      sessionStorage.removeItem("pizzahub_cart");
+      document.getElementById("success-overlay").classList.add("show");
+    }
+    // TOAST MESSAGE
+    
+    function showToast(msg) {
+      var toast = document.getElementById("pay-toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(function() {
+        toast.classList.remove("show");
+      }, 3000);
+    }
+
+    loadCart();
+
+  </script>
+</body>
+</html>

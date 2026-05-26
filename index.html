@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PizzaHub - Authentic Italian Pizza</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+
+<header id="header">
+  <a href="#hero" class="logo">Pizza<span>Hub</span></a>
+
+  <i class="bx bx-menu" id="hamburger"></i>
+  
+  <nav id="nav">
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="nav-icons">
+    <i class="bx bx-search"></i>
+    <div class="cart-wrap" id="cart-icon">
+      <i class="bx bx-cart"></i>
+      <span class="cart-num" id="cart-num">0</span>
+    </div>
+    <i class="bx bx-moon" id="dark-btn"></i>
+  </div>
+</header>
+
+
+<div id="cart-overlay"></div>
+
+<div id="cart-drawer">
+  <div class="cart-header">
+    <h2><i class="bx bx-cart"></i> Your Cart</h2>
+    <button class="cart-close-x" id="cart-close-x"><i class="bx bx-x"></i></button>
+  </div>
+
+  <div id="cart-items-body">
+    <div class="cart-empty">
+      <i class="bx bx-cart"></i>
+      <p>Your cart is empty</p>
+      <span>Add some delicious pizzas!</span>
+    </div>
+  </div>
+
+  <div id="cart-footer">
+    <div class="cart-total-row">
+      <span>Grand Total</span>
+      <strong id="cart-grand-total">₹0</strong>
+    </div>
+    <div class="cart-actions">
+      <button class="cart-btn-close" id="cart-btn-close">
+        <i class="bx bx-chevron-right"></i> Close
+      </button>
+      <button class="cart-btn-buy" id="cart-btn-buy">
+        Buy Now <i class="bx bx-credit-card"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">🍕 Fresh &amp; Authentic Italian</div>
+      <h1>Taste The <span>Perfect</span><br>Pizza Experience</h1>
+      <p>Hand-crafted with love using the finest ingredients. From our wood-fired oven straight to your table — experience authentic Italian pizza the way it was meant to be.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn btn-red">Order Now</a>
+        <a href="#about" class="btn btn-ghost">Learn More</a>
+      </div>
+      <div class="hero-facts">
+        <div class="fact-item"><i class="bx bxs-star"></i><div><h4>4.9 / 5.0</h4><p>Customer Rating</p></div></div>
+        <div class="fact-item"><i class="bx bx-time-five"></i><div><h4>30 Min</h4><p>Fast Delivery</p></div></div>
+        <div class="fact-item"><i class="bx bxs-group"></i><div><h4>20K+</h4><p>Happy Customers</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div id="stats">
+  <div class="stats-row">
+    <div class="stat-box"><h3>50+</h3><p>Pizza Varieties</p></div>
+    <div class="stat-box"><h3>20K+</h3><p>Happy Customers</p></div>
+    <div class="stat-box"><h3>15+</h3><p>Years Experience</p></div>
+    <div class="stat-box"><h3>30 Min</h3><p>Avg Delivery Time</p></div>
+    <div class="stat-box"><h3>4.9★</h3><p>Average Rating</p></div>
+  </div>
+</div>
+
+
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-side">
+      <div class="about-img-box">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=700&q=80" alt="Our kitchen" loading="lazy"/>
+      </div>
+      <div class="about-badge-card"><strong>15+</strong><span>Years of Craft</span></div>
+      <div class="about-award-card"><i class="bx bxs-award"></i><div><h4>#1 Rated</h4><p>Pizza in the City</p></div></div>
+    </div>
+    <div>
+      <span class="tag-line">About Us</span>
+      <h2 class="big-title">We Make Pizza With<br>Passion &amp; Heart</h2>
+      <p class="sub-text">Since 2009, PizzaHub has been crafting authentic Italian pizzas using traditional recipes passed down through generations. Every pizza is made fresh with hand-picked premium ingredients and baked in our stone wood-fired oven.</p>
+      <div class="check-list">
+        <div class="check-item"><i class="bx bx-check-circle"></i><p>100% Fresh Ingredients</p></div>
+        <div class="check-item"><i class="bx bx-check-circle"></i><p>Wood-Fired Stone Oven</p></div>
+        <div class="check-item"><i class="bx bx-check-circle"></i><p>Expert Italian Chefs</p></div>
+        <div class="check-item"><i class="bx bx-check-circle"></i><p>Fast 30-Min Delivery</p></div>
+        <div class="check-item"><i class="bx bx-check-circle"></i><p>No Preservatives</p></div>
+        <div class="check-item"><i class="bx bx-check-circle"></i><p>Veg &amp; Non-Veg Options</p></div>
+      </div>
+      <div class="about-numbers">
+        <div class="about-num"><h3>50+</h3><p>Menu Items</p></div>
+        <div class="about-num"><h3>20K+</h3><p>Orders Served</p></div>
+        <div class="about-num"><h3>10+</h3><p>Awards Won</p></div>
+      </div>
+      <a href="#menu" class="btn btn-red" style="margin-top:2.2rem;">Explore Our Menu</a>
+    </div>
+  </div>
+</section>
+
+
+<section id="menu">
+  <div class="menu-top">
+    <div>
+      <span class="tag-line">Our Menu</span>
+      <h2 class="big-title">Most Popular Pizzas</h2>
+    </div>
+    <div class="filter-row">
+      <button class="filter-btn on"  onclick="filterMenu(this,'all')">All</button>
+      <button class="filter-btn"     onclick="filterMenu(this,'veg')">🌿 Veg</button>
+      <button class="filter-btn"     onclick="filterMenu(this,'nonveg')">🍗 Non-Veg</button>
+      <button class="filter-btn"     onclick="filterMenu(this,'special')">⭐ Special</button>
+    </div>
+  </div>
+  <div class="pizza-grid" id="pizza-grid"></div>
+</section>
+
+<div id="offer">
+  <img class="offer-bg" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&q=50" alt="" loading="lazy"/>
+  <div class="offer-row">
+    <div class="offer-text">
+      <h2>Get 30% Off Your First Order! 🎉</h2>
+      <p>Use the code below when ordering online. Valid for new customers only.</p>
+    </div>
+    <div class="offer-code">PIZZA30</div>
+    <a href="#menu" class="btn" style="background:#fff;color:#e63946;font-size:1rem;">Order Now</a>
+  </div>
+</div>
+
+
+<section id="services">
+  <div class="services-head">
+    <span class="tag-line">What We Offer</span>
+    <h2 class="big-title">Our Services</h2>
+    <p class="sub-text">We offer a complete experience — from ordering online to fast delivery, dine-in, and catering.</p>
+  </div>
+  <div class="services-grid">
+    <div class="srv-card">
+      <div class="srv-photo"><img src="https://images.unsplash.com/photo-1526367790999-0150786686a2?w=500&q=80" alt="Delivery" loading="lazy"/></div>
+      <div class="srv-body"><div class="srv-icon"><i class="bx bx-rocket"></i></div><h3>Fast Delivery</h3><p>Hot fresh pizzas delivered to your doorstep in under 30 minutes, guaranteed.</p></div>
+    </div>
+    
+    <div class="srv-card">
+      <div class="srv-photo"><img src="https://images.unsplash.com/photo-1471193945509-9ad0617afabf?w=500&q=80" alt="Fresh ingredients" loading="lazy"/></div>
+      <div class="srv-body"><div class="srv-icon"><i class="bx bx-leaf"></i></div><h3>Fresh Ingredients</h3><p>Locally sourced, farm-fresh produce and premium imported Italian cheeses.</p></div>
+    </div>
+    <div class="srv-card">
+      <div class="srv-photo"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=80" alt="Dine in" loading="lazy"/></div>
+      <div class="srv-body"><div class="srv-icon"><i class="bx bx-restaurant"></i></div><h3>Dine-In</h3><p>Enjoy a warm, cozy ambience with family and friends at our restaurant.</p></div>
+    </div>
+    <div class="srv-card">
+      <div class="srv-photo"><img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=500&q=80" alt="Takeaway" loading="lazy"/></div>
+      <div class="srv-body"><div class="srv-icon"><i class="bx bx-package"></i></div><h3>Takeaway</h3><p>Order ahead, skip the wait — pick up your pizza when it is perfectly ready.</p></div>
+    </div>
+    <div class="srv-card">
+      <div class="srv-photo"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80" alt="Catering" loading="lazy"/></div>
+      <div class="srv-body"><div class="srv-icon"><i class="bx bx-party"></i></div><h3>Catering</h3><p>We cater for parties, birthdays, corporate events, and gatherings of any size.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="how">
+  <div class="how-inner">
+    <div class="how-head">
+      <span class="tag-line">Simple Steps</span>
+      <h2 class="big-title">How It Works</h2>
+      <p class="sub-text">Ordering your favourite pizza is as easy as 1-2-3. We make every step smooth and delightful.</p>
+    </div>
+    <div class="steps-row">
+      <div class="step-box">
+        <div class="step-num">01</div>
+        <div class="step-photo"><img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?w=200&q=80" alt="Choose" loading="lazy"/></div>
+        <h3>Choose Your Pizza</h3>
+        <p>Browse our wide menu of 50+ pizzas and pick your favourite size and toppings.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">02</div>
+        <div class="step-photo"><img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=200&q=80" alt="Cart" loading="lazy"/></div>
+        <h3>Add to Cart</h3>
+        <p>Add items to your cart, apply your promo code, and customize your order easily.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">03</div>
+        <div class="step-photo"><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=200&q=80" alt="Payment" loading="lazy"/></div>
+        <h3>Make Payment</h3>
+        <p>Pay securely online via UPI, card, or cash on delivery — your choice.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">04</div>
+        <div class="step-photo"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=200&q=80" alt="Enjoy" loading="lazy"/></div>
+        <h3>Enjoy Your Pizza</h3>
+        <p>Sit back and relax — your hot freshly-baked pizza arrives in 30 minutes!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="reviews">
+  <div class="reviews-head">
+    <span class="tag-line" style="color:#f4a261;">Customer Reviews</span>
+    <h2 class="big-title">What Our Customers Say</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card"><div class="review-top"><div class="avatar">R</div><div class="reviewer"><h4>Rahul Mehta</h4><p>Regular Customer · Hyderabad</p></div></div><div class="stars"><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i></div><blockquote>"Best pizza in the city! The crust is perfectly crispy and the toppings are so fresh. Nothing comes close to PizzaHub."</blockquote></div>
+    <div class="review-card"><div class="review-top"><div class="avatar">P</div><div class="reviewer"><h4>Priya Sharma</h4><p>Food Blogger · Hyderabad</p></div></div><div class="stars"><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i></div><blockquote>"The Margherita here is absolutely divine — simple yet incredibly flavorful. As a food blogger this is exceptional."</blockquote></div>
+    <div class="review-card"><div class="review-top"><div class="avatar">A</div><div class="reviewer"><h4>Arjun Kumar</h4><p>Loyal Fan · Secunderabad</p></div></div><div class="stars"><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star-half"></i></div><blockquote>"Ordered for a family dinner — everyone loved it! The BBQ Chicken pizza disappeared in minutes. Will definitely order again!"</blockquote></div>
+    <div class="review-card"><div class="review-top"><div class="avatar">S</div><div class="reviewer"><h4>Sneha Reddy</h4><p>Office Regular · Gachibowli</p></div></div><div class="stars"><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i></div><blockquote>"We order from PizzaHub every Friday for team lunch. The Paneer Tikka pizza is our office favourite. Always consistent!"</blockquote></div>
+    <div class="review-card"><div class="review-top"><div class="avatar">V</div><div class="reviewer"><h4>Vikram Nair</h4><p>First-Time Customer</p></div></div><div class="stars"><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i></div><blockquote>"Tried PizzaHub on a recommendation and I'm blown away! Used PIZZA30 and saved big. The Truffle Supreme is restaurant-quality!"</blockquote></div>
+    <div class="review-card"><div class="review-top"><div class="avatar">M</div><div class="reviewer"><h4>Meera Joshi</h4><p>Birthday Party Order</p></div></div><div class="stars"><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i></div><blockquote>"Ordered 15 pizzas for my daughter's birthday. PizzaHub handled everything perfectly. Amazing catering service!"</blockquote></div>
+  </div>
+</section>
+
+
+<section id="gallery">
+  <div class="gallery-head">
+    <span class="tag-line">Our Kitchen</span>
+    <h2 class="big-title">Fresh From Our Oven</h2>
+    <p class="sub-text" style="margin:0 auto;">Every pizza is a work of art — crafted fresh, baked to perfection, served with love.</p>
+  </div>
+  <div class="photo-grid">
+    <div class="photo-box wide"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900&q=80" alt="Baking" loading="lazy"/><div class="photo-overlay"></div></div>
+    <div class="photo-box"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&q=80" alt="Cheese pizza" loading="lazy"/><div class="photo-overlay"></div></div>
+    <div class="photo-box"><img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=500&q=80" alt="Pepperoni" loading="lazy"/><div class="photo-overlay"></div></div>
+    <div class="photo-box"><img src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=500&q=80" alt="Slice" loading="lazy"/><div class="photo-overlay"></div></div>
+    <div class="photo-box wide"><img src="https://images.unsplash.com/photo-1548369937-47519962c11a?w=900&q=80" alt="Wood oven" loading="lazy"/><div class="photo-overlay"></div></div>
+  </div>
+</section>
+
+
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <span class="tag-line">Get In Touch</span>
+      <h2 class="big-title">Contact Us</h2>
+      <p class="sub-text">Have a question, feedback, or want to place a bulk order? We would love to hear from you.</p>
+      <div class="info-cards">
+        <div class="info-card"><div class="info-icon"><i class="bx bx-map"></i></div><div><h4>Our Location</h4><p>123 Pizza Street, Banjara Hills<br>Hyderabad, Telangana — 500 034</p></div></div>
+        <div class="info-card"><div class="info-icon"><i class="bx bx-phone"></i></div><div><h4>Phone Numbers</h4><p>+91 98765 43210<br>+91 91234 56789</p></div></div>
+        <div class="info-card"><div class="info-icon"><i class="bx bx-envelope"></i></div><div><h4>Email Address</h4><p>hello@pizzahub.in<br>orders@pizzahub.in</p></div></div>
+        <div class="info-card"><div class="info-icon"><i class="bx bx-time"></i></div><div><h4>Opening Hours</h4><p>Mon – Fri: 11:00 AM – 11:00 PM<br>Sat – Sun: 10:00 AM – 12:00 AM</p></div></div>
+      </div>
+    </div>
+    <div>
+      <h3 class="form-title">Send Us a Message</h3>
+      <p class="form-note">We typically respond within 24 hours.</p>
+      <div class="msg-form">
+        <div class="row-2">
+          <div class="field"><label>Your Name</label><input type="text" placeholder="e.g. Rahul Mehta" id="f-name"></div>
+          <div class="field"><label>Email</label><input type="email" placeholder="you@email.com" id="f-email"></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>Phone</label><input type="tel" placeholder="+91 98765 43210" id="f-phone"></div>
+          <div class="field"><label>Subject</label>
+            <select id="f-subject">
+              <option value="">Select Subject</option>
+              <option>Order Enquiry</option>
+              <option>Feedback</option>
+              <option>Catering</option>
+              <option>Complaint</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>Message</label><textarea placeholder="Write your message here..." id="f-msg"></textarea></div>
+        <button class="btn btn-red send-btn" onclick="sendMsg()">Send Message &nbsp;<i class="bx bx-send"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="newsletter">
+  <div class="news-inner">
+    <span class="tag-line" style="color:#f4a261;">Stay Updated</span>
+    <h2>Subscribe &amp; Get Exclusive Offers 🎁</h2>
+    <p>Join 5,000+ pizza lovers and get weekly deals, new menu alerts, and special discounts.</p>
+    <div class="news-form">
+      <input type="email" placeholder="Enter your email address..." id="nl-email">
+      <button onclick="subscribe()">Subscribe</button>
+    </div>
+  </div>
+</section>
+
+
+<footer id="footer">
+  <div class="footer-cols">
+    <div class="foot-brand">
+      <a href="#hero" class="logo">Pizza<span>Hub</span></a>
+      <p>Crafting authentic Italian pizzas with love since 2009. Fresh ingredients, wood-fired goodness, and fast delivery — that is our promise to you.</p>
+      <div class="social-row">
+        <a href="#" class="social-btn"><i class="bx bxl-facebook"></i></a>
+        <a href="#" class="social-btn"><i class="bx bxl-instagram"></i></a>
+        <a href="#" class="social-btn"><i class="bx bxl-twitter"></i></a>
+        <a href="#" class="social-btn"><i class="bx bxl-youtube"></i></a>
+        <a href="#" class="social-btn"><i class="bx bxl-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Our Menu</h4>
+      <ul>
+        <li><a href="#">Veg Pizzas</a></li>
+        <li><a href="#">Non-Veg Pizzas</a></li>
+        <li><a href="#">Special Pizzas</a></li>
+        <li><a href="#">Pasta &amp; Sides</a></li>
+        <li><a href="#">Beverages</a></li>
+        <li><a href="#">Desserts</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Track My Order</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Refund Policy</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2025 <a href="#">PizzaHub</a>. All rights reserved. Made with ❤️ in Hyderabad.</p>
+    <p>Built with HTML, CSS &amp; JavaScript</p>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

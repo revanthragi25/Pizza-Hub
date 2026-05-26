@@ -1,0 +1,101 @@
+[
+  {
+    "name":    "Margherita Classic",
+    "desc":    "Fresh mozzarella, rich tomato sauce, fragrant basil on hand-tossed dough.",
+    "price":   "₹299",
+    "tag":     "veg",
+    "label":   "Best Seller",
+    "lClass":  "green",
+    "stars":   5,
+    "reviews": 842,
+    "img":     "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=80"
+  },
+  {
+    "name":    "Pepperoni Feast",
+    "desc":    "Loaded with premium pepperoni slices, mozzarella, and a rich tomato base.",
+    "price":   "₹449",
+    "tag":     "nonveg",
+    "label":   "Popular",
+    "lClass":  "",
+    "stars":   5,
+    "reviews": 631,
+    "img":     "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&q=80"
+  },
+  {
+    "name":    "BBQ Chicken",
+    "desc":    "Smoky BBQ sauce, grilled chicken chunks, caramelized onions, bell peppers.",
+    "price":   "₹499",
+    "tag":     "nonveg",
+    "label":   "Spicy 🌶",
+    "lClass":  "",
+    "stars":   5,
+    "reviews": 512,
+    "img":     "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&q=80"
+  },
+  {
+    "name":    "Garden Veggie",
+    "desc":    "Mushrooms, black olives, bell peppers, red onion, sun-dried tomatoes.",
+    "price":   "₹349",
+    "tag":     "veg",
+    "label":   "Healthy",
+    "lClass":  "green",
+    "stars":   4,
+    "reviews": 389,
+    "img":     "https://images.unsplash.com/photo-1594007654729-407eedc4be65?w=600&q=80"
+  },
+  {
+    "name":    "Truffle Supreme",
+    "desc":    "White truffle oil, wild mushroom medley, arugula, shaved parmesan.",
+    "price":   "₹699",
+    "tag":     "special",
+    "label":   "Chef's Pick",
+    "lClass":  "orange",
+    "stars":   5,
+    "reviews": 278,
+    "img":     "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80"
+  },
+  {
+    "name":    "Paneer Tikka",
+    "desc":    "Spiced tandoori paneer, capsicum, onions on a smoky tikka masala base.",
+    "price":   "₹399",
+    "tag":     "veg",
+    "label":   "Indian 🇮🇳",
+    "lClass":  "green",
+    "stars":   5,
+    "reviews": 715,
+    "img":     "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=600&q=80"
+  },
+  {
+    "name":    "Chicken Tikka",
+    "desc":    "Marinated chicken tikka, mint chutney drizzle, crispy onions and cilantro.",
+    "price":   "₹479",
+    "tag":     "nonveg",
+    "label":   "Desi Special",
+    "lClass":  "orange",
+    "stars":   5,
+    "reviews": 423,
+    "img":     "https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=600&q=80"
+  },
+  {
+    "name":    "Four Cheese",
+    "desc":    "Mozzarella, cheddar, gouda and parmesan — the ultimate cheese lover pizza.",
+    "price":   "₹549",
+    "tag":     "special",
+    "label":   "Fan Fav",
+    "lClass":  "orange",
+    "stars":   5,
+    "reviews": 336,
+    "img":     "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=600&q=80"
+  },
+  {
+    "name":    "Mushroom Mania",
+    "desc":    "Oyster, shiitake and button mushrooms, garlic cream base, fresh herbs.",
+    "price":   "₹379",
+    "tag":     "veg",
+    "label":   "New",
+    "lClass":  "green",
+    "stars":   4,
+    "reviews": 201,
+    "img":     "https://images.unsplash.com/photo-1548365328-8c6db3220e4c?w=600&q=80"
+  }
+]
